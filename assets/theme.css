@@ -1,0 +1,72 @@
+/* Tema gelap Deutsche Termin. Muat paling akhir. */
+:root{color-scheme:dark;--dt-bg:#232325;--dt-rail:#2a2a2d;--dt-surface:#2d2d30;--dt-line:#3d3d41;--dt-text:#f4f4f2;--dt-muted:#a9a9ae;--dt-gold:#d2ab67}
+html,html body{background:var(--dt-bg)!important;color:var(--dt-text)}
+html body .de-flag-backdrop,html body .de-white-veil,html body .dt-dock-gloss-sheen{display:none!important}
+html body .lp-canvas,html body .lek-page-root,html body .ss-page{background:transparent!important}
+::selection{background:var(--dt-gold);color:#1d1d1f}
+:focus-visible{outline:2px solid var(--dt-gold);outline-offset:2px}
+input::placeholder,textarea::placeholder{color:#85858b}
+select option{background:#2d2d30;color:#f4f4f2}
+
+/* Tombol utama: emas solid */
+html body .a1-cta,html body .a1-cta-primary,html body .dt-auth-signup,html body .gm-btn-primary,html body a[class*="from-zinc-900"],html body button[class*="from-zinc-900"]{background:var(--dt-gold)!important;color:#1d1d1f!important;box-shadow:none!important}
+html body a.bg-zinc-900,html body button.bg-zinc-900,html body button.bg-black{background:var(--dt-gold);color:#1d1d1f;border-color:var(--dt-gold)}
+html body :is(a,button):is(.bg-zinc-900,.bg-black) *{color:inherit}
+html body .bg-amber-400,html body .bg-amber-500{color:#1d1d1f}
+
+/* Dok navigasi bawah */
+html body .dt-dock-bar{background:rgba(42,42,45,.96)!important;border:1px solid var(--dt-line)!important;box-shadow:0 18px 40px -12px #000a!important;animation:none!important}
+html body .dt-dock-tricolor{display:none}
+html body .dt-dock-item{color:var(--dt-muted)}
+html body .dt-dock-item:hover{background:#ffffff0d;color:var(--dt-text)}
+html body .dt-dock-item.is-active{color:var(--dt-gold);background:transparent;box-shadow:inset 0 -2px 0 var(--dt-gold)}
+html body .dt-dock-login-btn{background:transparent;border:1px solid var(--dt-gold);color:var(--dt-gold);box-shadow:none}
+html body .dt-dock-login-btn:hover{background:var(--dt-gold);color:#1d1d1f;box-shadow:none}
+html body .dt-dock-popover{background:#2d2d30;border-color:var(--dt-line)}
+html body .dt-dock-pop-item:hover,html body .dt-dock-soon-item:hover{background:#ffffff0d}
+
+/* ===== Hero beranda ===== */
+.dh{display:flex;flex-direction:column;min-height:max(100svh,660px);padding:0 clamp(20px,3.5vw,56px) 28px;background:radial-gradient(70% 70% at 45% 40%,#303033,transparent 75%)}
+.dh a{color:inherit;text-decoration:none}
+.dh-top{display:flex;align-items:center;height:88px}
+.dh-brand{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.dh-stage{flex:1;display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,1.6fr) minmax(280px,1.6fr);align-items:center;gap:2vw;padding-bottom:28px}
+.dh-levels{list-style:none;margin:0;padding:0;max-width:220px;display:grid;gap:10px}
+.dh-levels a{display:block;padding:14px 20px;border-radius:18px;background:#ffffff08;border:1px solid var(--dt-line);color:var(--dt-muted);font-size:13px;transition:border-color .2s,background .2s}
+.dh-levels a:hover{border-color:var(--dt-gold);background:#d2ab6714}
+.dh-levels b{display:block;font-size:17px;color:var(--dt-text)}
+.dh-art{justify-self:center;height:min(58vh,560px);min-height:320px;max-width:100%;object-fit:contain;filter:saturate(.6) brightness(.85) drop-shadow(0 30px 40px #000c)}
+.dh-copy h1{margin:0;font-size:clamp(38px,4.2vw,68px);line-height:1;font-weight:800;letter-spacing:-.03em}
+.dh-copy p{margin:22px 0 28px;max-width:40ch;color:var(--dt-muted);font-size:16px;line-height:1.7}
+.dh a.dh-btn{display:inline-block;padding:14px 28px;border-radius:999px;background:var(--dt-gold);color:#1d1d1f;font-weight:700;font-size:14px}
+.dh-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dh a.dh-card{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:24px;background:var(--dt-surface);border:1px solid var(--dt-line);font-size:13px;line-height:1.55;color:var(--dt-muted);transition:border-color .2s}
+.dh a.dh-card:hover{border-color:var(--dt-gold)}
+.dh-card b{display:block;font-size:16px;color:var(--dt-text)}
+.dh-icon{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#d2ab671f;color:var(--dt-gold);font-size:19px;font-weight:800}
+html body .de-flag-bar{display:none}
+
+/* ===== Navbar: bilah kiri di layar lebar, tetap di bawah pada HP ===== */
+@media (min-width:901px){
+html body{padding:0 0 0 112px!important}
+html body .dt-dock-wrapper{left:14px;top:14px;bottom:14px;width:88px;max-width:none;transform:none;animation:none}
+html body .dt-dock-bar{display:flex;flex-direction:column;width:100%;height:100%;padding:16px 8px;gap:10px;border-radius:30px;overflow:hidden auto}
+html body .dt-dock-bar::before{content:"DT";flex:none;width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:var(--dt-gold);color:#1d1d1f;font-weight:800;font-size:19px}
+html body .dt-dock-nav-group{flex-direction:column;gap:8px;margin:auto 0}
+html body .dt-dock-item{width:70px;padding:12px 0;border-radius:20px;gap:5px}
+html body .dt-dock-item.is-active{background:#d2ab671f;box-shadow:none}
+html body .dt-dock-divider{display:none}
+html body .dt-dock-right-group{flex-direction:column;gap:10px}
+html body .dt-dock-login-btn{padding:9px 14px}
+html body .dt-dock-popover{left:calc(100% + 12px);right:auto;width:300px}
+html body .dt-dock-popover-left{top:max(14px,calc(50% - 170px));bottom:auto}
+html body .dt-dock-popover-right{top:auto;bottom:0}
+}
+@media (max-width:900px){
+.dh{min-height:0;padding:0 20px 24px}.dh-top{height:72px}
+.dh-stage{grid-template-columns:1fr;gap:24px}.dh-art{height:42vh;min-height:270px;order:-1}.dh-levels{order:2;max-width:none;grid-template-columns:repeat(3,1fr);gap:8px}.dh-levels a{padding:12px}
+.dh-strip{grid-template-columns:1fr;gap:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html body .wortschatz-flag-backdrop{display:none!important}
+html body .de-cta-btn{background:var(--dt-gold)!important;color:#1d1d1f!important;box-shadow:none!important}
+html body .dt-dock-item.is-active{background:#d2ab671f;box-shadow:none}

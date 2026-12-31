@@ -1,0 +1,36 @@
+/* Logo dan navbar */
+html body .dt-dock-bar::before{content:"";background:url(/favicon.svg) center/cover}
+.dh-brand{display:flex;align-items:center;gap:11px}
+.dh-brand::before{content:"";width:38px;height:38px;background:url(/favicon.svg) center/cover;flex:none}
+.dt-fab{display:none!important}
+.dt-ind{display:none}
+
+@media (max-width:900px){
+html body{padding-bottom:7.5rem!important}
+html body .dt-dock-wrapper{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;max-width:460px;margin:0 auto;transform:none;animation:dtNavIn .5s cubic-bezier(.22,1,.36,1) both}
+html body .dt-dock-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:0;width:100%;padding:8px 6px;border-radius:30px;overflow:visible;background:rgba(40,40,43,.98)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+html body .dt-dock-bar::before,html body .dt-dock-divider{display:none}
+html body .dt-dock-nav-group,html body .dt-dock-right-group{display:contents}
+html body .dt-dock-bar .dt-dock-item,html body .dt-dock-bar .dt-dock-hamburger-btn{position:relative;z-index:2;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:auto;height:52px;padding:0;border:0;border-radius:22px;background:transparent;color:var(--dt-muted);box-shadow:none;transform:none;-webkit-tap-highlight-color:transparent;transition:color .25s}
+html body .dt-dock-bar .dt-dock-item svg,html body .dt-dock-hamburger-btn svg{width:22px;height:22px}
+html body .dt-dock-bar .dt-dock-item span,.dt-dock-hamburger-btn::after{font-size:11px;font-weight:600;line-height:1}
+.dt-dock-hamburger-btn::after{content:"Menu"}
+html body .dt-dock-bar .is-active,html body .dt-dock-bar [aria-expanded="true"]{color:var(--dt-gold)}
+.dt-dock-bar .dt-tap svg{animation:dtPop .45s cubic-bezier(.3,1.8,.5,1)}
+.dt-ind{display:block;position:absolute;z-index:1;top:8px;left:0;height:52px;border-radius:22px;background:#d2ab6724;opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.3,1.35,.5,1),width .3s,opacity .2s}
+/* tombol tengah */
+html body .dt-dock-bar .dt-fab{justify-content:flex-end;padding-bottom:6px}
+.dt-fab i{position:absolute;top:-34px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--dt-gold);color:#1d1d1f;border:5px solid var(--dt-bg);box-sizing:content-box;box-shadow:0 10px 22px -8px #d2ab67aa;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+html body .dt-dock-bar .dt-fab i svg{width:25px;height:25px}
+.dt-fab:active i{transform:scale(.88)}
+.dt-fab.is-active i{box-shadow:0 0 0 3px #d2ab6766}
+/* panel menu */
+html body .dt-dock-popover{left:0;right:0;width:auto;bottom:calc(100% + 40px);border-radius:28px;padding:14px;max-height:60vh;overflow:auto;transform-origin:bottom center;animation:dtSheet .35s cubic-bezier(.22,1.2,.36,1) both}
+.dt-dock-popover.is-open>*{animation:dtRiseNav .35s cubic-bezier(.22,1,.36,1) both}
+.dt-dock-popover.is-open>:nth-child(2){animation-delay:.04s}.dt-dock-popover.is-open>:nth-child(3){animation-delay:.08s}.dt-dock-popover.is-open>:nth-child(4){animation-delay:.12s}.dt-dock-popover.is-open>:nth-child(5){animation-delay:.16s}.dt-dock-popover.is-open>:nth-child(n+6){animation-delay:.2s}
+html body .dt-dock-popover .dt-dock-login-btn{display:flex;margin-top:10px;padding:13px;border-radius:999px;background:var(--dt-gold);color:#1d1d1f;font-size:14px}
+}
+@keyframes dtNavIn{from{opacity:0;transform:translateY(40px)}}
+@keyframes dtPop{35%{transform:translateY(-5px) scale(1.2)}}
+@keyframes dtSheet{from{opacity:0;transform:translateY(24px) scale(.94)}}
+@keyframes dtRiseNav{from{opacity:0;transform:translateY(10px)}}

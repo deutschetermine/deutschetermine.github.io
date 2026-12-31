@@ -1,0 +1,49 @@
+/* Schreibstudio: tata letak & animasi */
+.ss-page select,.ss-page button,.ss-page textarea{font-family:inherit}
+.ss-page .ss-head{padding:20px 22px;border-radius:26px;background:linear-gradient(120deg,#333336,#29292c);border:1px solid var(--dt-line);align-items:center}
+.ss-page .ss-head h1{color:var(--dt-text)}
+@media (min-width:1024px){
+.ss-page .ss-work>section:last-child{position:sticky;top:16px}
+}
+.ss-word-card{position:relative}
+.ss-word-card:hover{transform:translateY(-3px);border-color:var(--dt-gold)}
+.ss-editor{transition:border-color .25s,box-shadow .25s}
+html body .ss-editor:focus{border-color:var(--dt-gold);box-shadow:0 0 0 4px #d2ab6726}
+.ss-char-btn{transition:transform .15s,background-color .15s,border-color .15s}
+.ss-char-btn:hover{transform:translateY(-3px);border-color:var(--dt-gold)}
+.ss-char-btn:active{transform:scale(.88)}
+#ss-shuffle-btn svg{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+#ss-shuffle-btn:hover svg{transform:rotate(180deg)}
+.ss-feedback-anim>*{animation:dtRise .45s cubic-bezier(.22,1,.36,1) both}
+.ss-feedback-anim>*:nth-child(2){animation-delay:.08s}.ss-feedback-anim>*:nth-child(3){animation-delay:.16s}.ss-feedback-anim>*:nth-child(4){animation-delay:.24s}.ss-feedback-anim>*:nth-child(n+5){animation-delay:.32s}
+@keyframes dtRise{from{opacity:0;transform:translateY(12px)}}
+#ss-ai-check-btn{position:relative;overflow:hidden}
+#ss-ai-check-btn.dt-busy{pointer-events:none}
+#ss-ai-check-btn.dt-busy::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff9 50%,transparent 70%);animation:dtSweep 1s linear infinite}
+@keyframes dtSweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+@media (max-width:767px){
+html body .ss-page .max-w-\(--breakpoint-xl\){padding-left:14px;padding-right:14px}
+.ss-page .ss-head{padding:18px;gap:14px;margin-bottom:14px}
+.ss-page .ss-head h1{font-size:28px}
+.ss-page #ss-subtitle{font-size:13px}
+.ss-page .ss-tools{display:grid;grid-template-columns:1fr;gap:8px;width:100%}
+.ss-page .ss-tools>div,.ss-page #ss-wave-select{width:100%}
+.ss-page #ss-wave-select,.ss-page #ss-shuffle-btn{min-height:46px;justify-content:center}
+.ss-page .ss-work{gap:14px}
+html body .ss-page .ss-card{padding:18px 16px;border-radius:24px}
+.ss-page #ss-prompt-title{font-size:19px}
+.ss-page #ss-target-words{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -16px 0;padding:4px 16px 8px;scroll-padding:0 16px;scrollbar-width:none}
+.ss-page #ss-target-words>*{flex:0 0 82%;scroll-snap-align:start;margin:0!important}
+.ss-page .ss-editor{min-height:200px;height:220px;font-size:16px}
+.ss-page .ss-keys{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:100%}
+.ss-page .ss-keys>span{display:none}
+.ss-page .ss-keys .ss-char-btn{width:100%;height:42px;font-size:16px}
+.ss-page .ss-actions{flex-direction:column-reverse;align-items:stretch}
+.ss-page .ss-actions button{width:100%;justify-content:center;min-height:48px;font-size:14px}
+}
+@media (max-width:767px){
+html body .ss-page .ss-keys button.ss-char-btn{width:100%!important;height:42px!important}
+html body .ss-page #ss-target-words .truncate{white-space:normal;overflow:visible}
+html body .ss-page #ss-target-words>*>div:first-child{flex-wrap:wrap;gap:6px}
+}
